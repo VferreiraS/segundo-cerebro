@@ -1,0 +1,35 @@
+# Dependências e relatórios de ferramentas (não vão para o repositório)
+node_modules/
+test-results/
+playwright-report/
+.lighthouseci/
+coverage/
+
+# Dados reais: nunca versionar
+pessoal/
+inbox/
+memoria/
+diario/
+exports/
+backups/
+segundo-cerebro-*.json
+segundo-cerebro-*.md
+*-memorias-reais*.json
+
+# Planejamento interno e missões (podem conter dados reais)
+frentes/
+frentes-memoria/
+frentes-real/
+PROMPT-*.md
+
+# Segredos
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Segundo Cérebro">
+  <title>Segundo Cérebro</title>
+  <rect width="512" height="512" fill="#0B0E13"/>
+  <g stroke="#2A3444" stroke-width="12" stroke-linecap="round">
+    <line x1="256" y1="256" x2="256" y2="150"/>
+    <line x1="256" y1="256" x2="164" y2="300"/>
+    <line x1="256" y1="256" x2="348" y2="300"/>
+    <line x1="256" y1="256" x2="256" y2="372"/>
+    <line x1="256" y1="150" x2="164" y2="300"/>
+    <line x1="256" y1="150" x2="348" y2="300"/>
+  </g>
+  <circle cx="256" cy="256" r="48" fill="#7FB4E8"/>
+  <g fill="#4CC38A">
+    <circle cx="256" cy="150" r="28"/>
+    <circle cx="164" cy="300" r="28"/>
+    <circle cx="348" cy="300" r="28"/>
+    <circle cx="256" cy="372" r="28"/>
+  </g>
+</svg>

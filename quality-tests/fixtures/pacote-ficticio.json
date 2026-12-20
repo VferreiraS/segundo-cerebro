@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "exportadoEm": "2026-01-01T00:00:00.000Z",
+  "notas": [],
+  "projetos": [],
+  "memorias": [
+    {"id":"fixture-mem-001","tipo":"preferencia","afirmacao":"Memória fictícia do pacote de teste: prefere pauta curta.","detalhe":"Dado de teste, não é real.","projeto":"","tags":["teste"],"links":[],"confianca":0.9,"fonte":{"tipo":"usuario","ref":"fixture"},"camada":"pessoal","status":"ativa","fixada":false,"substitui":"","substituidaPor":"","reforcos":1,"criadaEm":"2026-01-01T00:00:00.000Z","atualizadaEm":"2026-01-01T00:00:00.000Z","ultimoReforcoEm":"2026-01-01T00:00:00.000Z","ultimaVezLembradaEm":"","vezesLembrada":0,"exemplo":false},
+    {"id":"fixture-mem-002","tipo":"projeto","afirmacao":"Memória fictícia do pacote de teste: projeto de demonstração com estoque.","detalhe":"","projeto":"stok","tags":["teste"],"links":[],"confianca":0.95,"fonte":{"tipo":"usuario","ref":"fixture"},"camada":"projetos","status":"ativa","fixada":false,"substitui":"","substituidaPor":"","reforcos":1,"criadaEm":"2026-01-01T00:00:00.000Z","atualizadaEm":"2026-01-01T00:00:00.000Z","ultimoReforcoEm":"2026-01-01T00:00:00.000Z","ultimaVezLembradaEm":"","vezesLembrada":0,"exemplo":false},
+    {"id":"fixture-mem-003","tipo":"decisao","afirmacao":"Memória fictícia do pacote de teste: decisão de exemplo sobre publicação.","detalhe":"","projeto":"","tags":["teste"],"links":[],"confianca":1,"fonte":{"tipo":"usuario","ref":"fixture"},"camada":"projetos","status":"ativa","fixada":false,"substitui":"","substituidaPor":"","reforcos":1,"criadaEm":"2026-01-01T00:00:00.000Z","atualizadaEm":"2026-01-01T00:00:00.000Z","ultimoReforcoEm":"2026-01-01T00:00:00.000Z","ultimaVezLembradaEm":"","vezesLembrada":0,"exemplo":false},
+    {"id":"fixture-mem-004","tipo":"fato","afirmacao":"   ","detalhe":"Item sem texto: deve ser descartado na prévia.","projeto":"","tags":[],"links":[],"confianca":0.9,"fonte":{"tipo":"usuario","ref":"fixture"},"camada":"pessoal","status":"ativa","fixada":false,"substitui":"","substituidaPor":"","reforcos":1,"criadaEm":"2026-01-01T00:00:00.000Z","atualizadaEm":"2026-01-01T00:00:00.000Z","ultimoReforcoEm":"2026-01-01T00:00:00.000Z","ultimaVezLembradaEm":"","vezesLembrada":0,"exemplo":false}
+  ]
+}
