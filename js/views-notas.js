@@ -848,7 +848,8 @@
         ui.campo("Confirmação", campoApagar, "apagar-tudo-txt"),
         btnApagar),
       SB.ui.secao("cfg-sobre", "Sobre",
-        el("p", { class: "meta", text: "Segundo Cérebro · v2 (memória de IA) · sem conta, sem servidor, sem rastreadores nem analytics." }))
+        el("p", { class: "meta", text: "Segundo Cérebro · v2 (memória de IA) · sem conta, sem servidor, sem rastreadores nem analytics." }),
+        el("p", { class: "meta", text: "Privacidade: suas notas e memórias ficam só neste aparelho (localStorage) e nada é enviado para servidor nenhum. A página é hospedada no GitHub Pages, que, como hospedeiro, pode registrar dados técnicos de acesso (como IP e navegador) — seu conteúdo não vai para lá. Texto informativo." }))
     );
   };
 
