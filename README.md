@@ -4,7 +4,7 @@ Um painel pessoal, visual e offline para guardar o que eu penso, faço e decido,
 
 Eu fiz isso para ter um lugar só onde ficam as ideias que ainda não viraram nada, o que está em aberto, as decisões que tomei, o que aconteceu no dia e o que eu quero que a IA lembre de mim. Tudo fica no meu aparelho.
 
-Esta é a **versão 2**: acrescentei a memória de IA (veja a seção abaixo). Quem já usava a v1 não perde nada: os dados antigos são migrados sozinhos na primeira gravação. O ícone agora é SVG (cache `sb-v4`), para o app instalar e abrir offline no GitHub Pages sem depender de PNG.
+Esta é a **versão 2**: acrescentei a memória de IA (veja a seção abaixo). Quem já usava a v1 não perde nada: os dados antigos são migrados sozinhos na primeira gravação. O ícone agora é SVG (cache `sb-v5`), para o app instalar e abrir offline no GitHub Pages sem depender de PNG.
 
 Publicação prevista: https://vferreiras.github.io/segundo-cerebro/ (ainda não publicado; o link vale quando eu confirmar).
 
@@ -25,7 +25,7 @@ Há duas formas:
 1. **Direto no navegador:** abra o arquivo `index.html` (duplo clique). Funciona por `file://`, sem servidor.
 2. **Com servidor local** (recomendado para instalar como app): na pasta do projeto, rode `python3 -m http.server 8080` e abra `http://localhost:8080`.
 
-Depois da primeira abertura, o painel funciona sem internet (o service worker guarda os arquivos). Para instalar no celular ou no computador, use a opção "Instalar como app" em Configurações, ou o menu do navegador. Ao trocar de versão, o cache muda de nome (`sb-v4`). Quando a nova versão estiver pronta no aparelho, o painel avisa "Nova versão do painel disponível": é só tocar em "Atualizar" (ele nunca recarrega sozinho no meio de uma edição).
+Depois da primeira abertura, o painel funciona sem internet (o service worker guarda os arquivos). Para instalar no celular ou no computador, use a opção "Instalar como app" em Configurações, ou o menu do navegador. Ao trocar de versão, o cache muda de nome (`sb-v5`). Quando a nova versão estiver pronta no aparelho, o painel avisa "Nova versão do painel disponível": é só tocar em "Atualizar" (ele nunca recarrega sozinho no meio de uma edição).
 
 ## O que tem
 
