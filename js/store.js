@@ -27,12 +27,12 @@
   /** Tipos que ficam na camada pessoal mesmo quando têm projeto. */
   const MEMORIA_TIPOS_PESSOAIS = ["pessoa", "preferencia", "rotina"];
 
-  /** Projetos fixos: só nome e descrição genérica (regra da frente 2). */
+  /** Projetos fixos do shell público: só nomes neutros/fictícios, nenhum dado pessoal. */
   const PROJETOS_PADRAO = [
     { id: "stok", nome: "StoK", descricao: "Controle de estoque para lojas", cor: "#4CC38A", status: "ativo" },
     { id: "kasko", nome: "KasKo", descricao: "Retornáveis e comodatos para distribuidoras", cor: "#7FB4E8", status: "ativo" },
     { id: "fato-gerado", nome: "Fato Gerado", descricao: "Vídeos curtos de curiosidades", cor: "#C792EA", status: "ativo" },
-    { id: "galeria-lenara", nome: "Galeria Lenara", descricao: "Álbum privado do casal", cor: "#E8B34B", status: "ativo" }
+    { id: "galeria-fotos", nome: "Galeria de fotos", descricao: "Álbum de fotos de exemplo", cor: "#E8B34B", status: "ativo" }
   ];
 
   const agoraISO = () => new Date().toISOString();
@@ -177,6 +177,33 @@
     return [...porId.values()];
   }
 
+  /**
+   * Notas/memórias locais podem apontar para um projeto que não está na lista
+   * (ex.: id de uma versão antiga do shell ou de um import sem o projeto).
+   * Recria o cartão a partir do próprio id guardado no aparelho, para o item
+   * não ficar órfão. Nenhum nome pessoal mora no código: o nome vem do dado local.
+   */
+  function garantirProjetosReferenciados() {
+    const conhecidos = new Set(estado.projetos.map((p) => p.id));
+    for (const item of [...estado.notas, ...estado.memorias]) {
+      const id = item.projeto;
+      if (!id || conhecidos.has(id)) continue;
+      conhecidos.add(id);
+      const nome = id
+        .split("-")
+        .filter(Boolean)
+        .map((parte) => parte.charAt(0).toUpperCase() + parte.slice(1))
+        .join(" ");
+      estado.projetos.push({
+        id,
+        nome: nome || id,
+        descricao: "Projeto guardado neste aparelho",
+        cor: COR_PADRAO,
+        status: "ativo"
+      });
+    }
+  }
+
   /** Estado em memória. Sempre passa por SB.store. */
   const estado = { schema: SCHEMA, notas: [], projetos: projetosComPadroes([]), memorias: [] };
   let timer = null;
@@ -233,6 +260,7 @@
         estado.notas = r.dados.notas;
         estado.projetos = projetosComPadroes(r.dados.projetos);
         estado.memorias = r.dados.memorias;
+        garantirProjetosReferenciados();
         return { ok: true };
       }
       if (r.vazio) {
@@ -536,6 +564,7 @@
       estado.notas = notas.slice(0, MAX_NOTAS);
       estado.projetos = projetosComPadroes(projetos);
       estado.memorias = memorias.slice(0, MAX_MEMORIAS);
+      garantirProjetosReferenciados();
       return SB.store.gravarAgora();
     },
 
@@ -586,6 +615,7 @@
       }
 
       estado.projetos = projetosComPadroes([...estado.projetos, ...projetos]);
+      garantirProjetosReferenciados();
       SB.store.gravarAgora();
       return { ...resumo, memorias: resumoMem };
     },

@@ -2,26 +2,27 @@
  * Service worker: cache-first da casca, versionado. Nova versão só ativa com aviso do painel
  * (nunca recarrega sozinho no meio de uma edição). v2 = memória de IA (schema 2).
  * v3 = ícone em SVG (sem PNG na casca: o cache.addAll é tudo-ou-nada).
+ * v4 = shell público sem nome pessoal (projeto de exemplo neutro).
  */
-const CACHE = "sb-v3";
+const CACHE = "sb-v4";
 const CASCA = [
   "./",
   "index.html",
-  "css/app.css?v=3",
-  "js/seed.js?v=3",
-  "js/util.js?v=3",
-  "js/store.js?v=3",
-  "js/markdown.js?v=3",
-  "js/busca.js?v=3",
-  "js/memoria.js?v=3",
-  "js/captura.js?v=3",
-  "js/io.js?v=3",
-  "js/ui.js?v=3",
-  "js/views-inicio.js?v=3",
-  "js/views-notas.js?v=3",
-  "js/views-memoria.js?v=3",
-  "js/grafo.js?v=3",
-  "js/app.js?v=3",
+  "css/app.css?v=4",
+  "js/seed.js?v=4",
+  "js/util.js?v=4",
+  "js/store.js?v=4",
+  "js/markdown.js?v=4",
+  "js/busca.js?v=4",
+  "js/memoria.js?v=4",
+  "js/captura.js?v=4",
+  "js/io.js?v=4",
+  "js/ui.js?v=4",
+  "js/views-inicio.js?v=4",
+  "js/views-notas.js?v=4",
+  "js/views-memoria.js?v=4",
+  "js/grafo.js?v=4",
+  "js/app.js?v=4",
   "manifest.webmanifest",
   "icons/icon.svg"
 ];

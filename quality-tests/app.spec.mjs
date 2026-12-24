@@ -137,3 +137,42 @@ test("painel mostra o aviso quando não há o que fazer hoje", async ({ page }) 
   await expect(page.getByRole("heading", { name: "Pendências" })).toBeVisible();
   await expect(page.locator("main")).toContainText(/\d+ em aberto/);
 });
+
+test("shell público usa projeto de exemplo neutro, sem nome pessoal", async ({ page }) => {
+  await page.goto("/");
+  const projetos = page.locator(".cartao-projeto");
+  await expect(projetos).toHaveCount(4);
+  await expect(projetos.filter({ hasText: "Galeria de fotos" })).toContainText("Álbum de fotos de exemplo");
+});
+
+test("nota local de projeto antigo não fica órfã: cartão é recriado do id guardado", async ({ page }) => {
+  const dados = {
+    schema: 2,
+    notas: [
+      {
+        id: "nota-antiga-teste",
+        tipo: "nota",
+        titulo: "Nota fictícia de projeto antigo",
+        corpo: "Texto fictício.",
+        projeto: "album-antigo",
+        tags: [],
+        links: [],
+        criadaEm: "2026-01-01T00:00:00.000Z",
+        atualizadaEm: "2026-01-01T00:00:00.000Z",
+        processada: true
+      }
+    ],
+    projetos: [],
+    memorias: []
+  };
+  await page.addInitScript((d) => {
+    if (sessionStorage.getItem("sb-teste-orfao")) return;
+    sessionStorage.setItem("sb-teste-orfao", "1");
+    localStorage.clear();
+    localStorage.setItem("sb:dados:v1", JSON.stringify(d));
+    localStorage.setItem("sb:prefs:v1", JSON.stringify({ semente: true }));
+  }, dados);
+  await page.goto("/?orfao=1#/inicio");
+  await expect(page.locator(".cartao-projeto")).toHaveCount(5);
+  await expect(page.locator(".cartao-projeto").filter({ hasText: "Album Antigo" })).toBeVisible();
+});

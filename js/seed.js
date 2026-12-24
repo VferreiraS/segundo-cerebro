@@ -114,7 +114,7 @@ window.SB_SEED = {
       tipo: "pendencia",
       titulo: "Exemplo: escolher fotos para o álbum",
       corpo: "Pendência fictícia para depois.",
-      projeto: "galeria-lenara",
+      projeto: "galeria-fotos",
       tags: ["exemplo"],
       links: [],
       criadaDias: -4,
