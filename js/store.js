@@ -14,6 +14,8 @@
   const SCHEMAS_ACEITOS = [1, 2];
   const MAX_NOTAS = 20000;
   const MAX_MEMORIAS = 5000;
+  const MAX_REGISTRO = 1000;
+  const AGENTES_REGISTRO = ["capturador", "classificador", "conector", "revisor", "registrador", "resumidor", "sistema"];
   const TIPOS = ["nota", "captura", "link", "pessoa", "pendencia", "decisao", "diario"];
   const HORIZONTES = ["hoje", "semana", "depois", ""];
   const COR_PADRAO = "#8593A7";
@@ -125,9 +127,31 @@
       ultimoReforcoEm: isoValido(m.ultimoReforcoEm) || criadaEm,
       ultimaVezLembradaEm: isoValido(m.ultimaVezLembradaEm) || "",
       vezesLembrada: inteiroNaoNegativo(m.vezesLembrada, 0),
+      revisoes: inteiroNaoNegativo(m.revisoes, 0),
+      esquecimentos: inteiroNaoNegativo(m.esquecimentos, 0),
+      ultimaRevisaoEm: isoValido(m.ultimaRevisaoEm) || "",
+      proximaRevisaoEm: diaValido(m.proximaRevisaoEm),
+      ajusteForca: typeof m.ajusteForca === "number" && Number.isFinite(m.ajusteForca) ? Math.min(0.5, Math.max(-0.5, m.ajusteForca)) : 0,
       criadaEm,
       atualizadaEm,
       exemplo: m.exemplo === true
+    };
+  }
+
+  /** Registro de ações dos agentes: cada ação com motivo (v3). Texto hostil, exibido com textContent. */
+  function sanitizarRegistro(r) {
+    if (!r || typeof r !== "object") return null;
+    const id = SB.limpar(r.id, 80).trim();
+    const acao = SB.limpar(r.acao, 80).trim();
+    if (!id || !acao) return null;
+    return {
+      id,
+      em: isoValido(r.em) || agoraISO(),
+      agente: AGENTES_REGISTRO.includes(r.agente) ? r.agente : "sistema",
+      acao,
+      motivo: SB.limpar(r.motivo, 600),
+      alvoId: SB.limpar(r.alvoId, 80),
+      alvoTitulo: SB.limpar(r.alvoTitulo, 220)
     };
   }
 
@@ -161,11 +185,15 @@
     const notas = semIdRepetido(obj.notas.map(sanitizarNota).filter(Boolean));
     const memorias = semIdRepetido(brutas.map(sanitizarMemoria).filter(Boolean));
     const projetos = Array.isArray(obj.projetos) ? obj.projetos.map(sanitizarProjeto).filter(Boolean) : [];
+    const registro = Array.isArray(obj.registro)
+      ? semIdRepetido(obj.registro.map(sanitizarRegistro).filter(Boolean)).slice(-MAX_REGISTRO)
+      : [];
     return {
       ok: true,
       notas,
       projetos,
       memorias,
+      registro,
       descartadas: obj.notas.length - notas.length + (brutas.length - memorias.length)
     };
   }
@@ -205,7 +233,7 @@
   }
 
   /** Estado em memória. Sempre passa por SB.store. */
-  const estado = { schema: SCHEMA, notas: [], projetos: projetosComPadroes([]), memorias: [] };
+  const estado = { schema: SCHEMA, notas: [], projetos: projetosComPadroes([]), memorias: [], registro: [] };
   let timer = null;
   let aoErro = null;
 
@@ -260,6 +288,7 @@
         estado.notas = r.dados.notas;
         estado.projetos = projetosComPadroes(r.dados.projetos);
         estado.memorias = r.dados.memorias;
+        estado.registro = r.dados.registro || [];
         garantirProjetosReferenciados();
         return { ok: true };
       }
@@ -267,6 +296,7 @@
         estado.notas = [];
         estado.projetos = projetosComPadroes([]);
         estado.memorias = [];
+        estado.registro = [];
         return { vazio: true };
       }
       return { erro: r.erro };
@@ -281,6 +311,7 @@
     projetosPadrao: PROJETOS_PADRAO,
     sanitizarNota,
     sanitizarMemoria,
+    sanitizarRegistro,
     validar,
 
     notas: () => estado.notas,
@@ -478,6 +509,55 @@
       return { memoria, indice: i };
     },
 
+    // ------------------------------------------------------------ Registro e revisão (v3)
+
+    registro: () => estado.registro,
+
+    /** Anota uma ação de agente com o motivo. Mantém só as últimas MAX_REGISTRO. */
+    registrarAcao({ agente, acao, motivo, alvoId, alvoTitulo }) {
+      const item = sanitizarRegistro({
+        id: SB.novoId("r"),
+        em: agoraISO(),
+        agente,
+        acao,
+        motivo,
+        alvoId: alvoId || "",
+        alvoTitulo: alvoTitulo || ""
+      });
+      if (!item) return null;
+      estado.registro.push(item);
+      if (estado.registro.length > MAX_REGISTRO) estado.registro = estado.registro.slice(-MAX_REGISTRO);
+      SB.store.salvar();
+      return item;
+    },
+
+    /**
+     * Revisão espaçada. Lembrou: reforço +1, ajuste de força sobe e o intervalo
+     * cresce (1, 3, 7, 15, 30, 60 dias). Esqueceu: ajuste desce e volta amanhã.
+     */
+    revisarMemoria(id, lembrou) {
+      const i = indiceMemoria(id);
+      if (i < 0) return null;
+      const atual = estado.memorias[i];
+      const agora = agoraISO();
+      const intervalos = [1, 3, 7, 15, 30, 60];
+      const nivel = Math.min(intervalos.length - 1, atual.revisoes);
+      const nova = sanitizarMemoria({
+        ...atual,
+        revisoes: atual.revisoes + 1,
+        esquecimentos: atual.esquecimentos + (lembrou ? 0 : 1),
+        ultimaRevisaoEm: agora,
+        proximaRevisaoEm: SB.somarDias(null, lembrou ? intervalos[nivel] : 1),
+        reforcos: lembrou ? atual.reforcos + 1 : atual.reforcos,
+        confianca: lembrou ? Math.min(1, atual.confianca + 0.03) : Math.max(0, atual.confianca - 0.08),
+        ajusteForca: lembrou ? Math.min(0.5, atual.ajusteForca + 0.15) : Math.max(-0.5, atual.ajusteForca - 0.25),
+        ultimoReforcoEm: lembrou ? agora : atual.ultimoReforcoEm
+      });
+      estado.memorias[i] = nova;
+      SB.store.salvar();
+      return nova;
+    },
+
     // ------------------------------------------------------------ Gravação
 
     /** Grava com atraso curto; erro de quota avisa e não perde o texto. */
@@ -496,7 +576,8 @@
         schema: SCHEMA,
         notas: estado.notas,
         projetos: estado.projetos.filter((p) => !isPadraoIgual(p)),
-        memorias: estado.memorias
+        memorias: estado.memorias,
+        registro: estado.registro
       };
       try {
         localStorage.setItem(CHAVE_DADOS, JSON.stringify(obj));
@@ -553,17 +634,23 @@
     /** Apaga só os exemplos fictícios (notas e memórias). Devolve quantos saíram. */
     apagarExemplos() {
       const antes = estado.notas.length + estado.memorias.length;
+      const idsExemplo = new Set([
+        ...estado.notas.filter((n) => n.exemplo).map((n) => n.id),
+        ...estado.memorias.filter((m) => m.exemplo).map((m) => m.id)
+      ]);
       estado.notas = estado.notas.filter((n) => !n.exemplo);
       estado.memorias = estado.memorias.filter((m) => !m.exemplo);
+      estado.registro = estado.registro.filter((r) => !idsExemplo.has(r.alvoId));
       SB.store.gravarAgora();
       return antes - (estado.notas.length + estado.memorias.length);
     },
 
     /** Substitui tudo pelo que veio (o chamador já fez backup). */
-    substituirTudo(notas, projetos, memorias = []) {
+    substituirTudo(notas, projetos, memorias = [], registro = []) {
       estado.notas = notas.slice(0, MAX_NOTAS);
       estado.projetos = projetosComPadroes(projetos);
       estado.memorias = memorias.slice(0, MAX_MEMORIAS);
+      estado.registro = (registro || []).slice(-MAX_REGISTRO);
       garantirProjetosReferenciados();
       return SB.store.gravarAgora();
     },
@@ -572,7 +659,7 @@
      * Mescla por id; vence o atualizadaEm mais novo. Nunca apaga nada.
      * Em memórias, os contadores (reforcos, vezesLembrada) ficam sempre com o maior dos dois lados.
      */
-    mesclar(notas, projetos, memorias = []) {
+    mesclar(notas, projetos, memorias = [], registro = []) {
       const resumo = { novas: 0, atualizadas: 0, mantidas: 0 };
       const indice = new Map(estado.notas.map((n, i) => [n.id, i]));
       for (const recebida of notas) {
@@ -614,6 +701,9 @@
         else resumoMem.mantidas += 1;
       }
 
+      const idsRegistro = new Set(estado.registro.map((r) => r.id));
+      for (const r of registro || []) if (!idsRegistro.has(r.id)) estado.registro.push(r);
+      estado.registro = estado.registro.sort((a, b) => a.em.localeCompare(b.em)).slice(-MAX_REGISTRO);
       estado.projetos = projetosComPadroes([...estado.projetos, ...projetos]);
       garantirProjetosReferenciados();
       SB.store.gravarAgora();
@@ -658,7 +748,7 @@
 
     /** Objeto completo para exportar. */
     paraBackup() {
-      return { schema: SCHEMA, exportadoEm: agoraISO(), notas: estado.notas, projetos: estado.projetos, memorias: estado.memorias };
+      return { schema: SCHEMA, exportadoEm: agoraISO(), notas: estado.notas, projetos: estado.projetos, memorias: estado.memorias, registro: estado.registro };
     },
 
     /** Backup sem a camada pessoal: sem memórias pessoais e sem notas de pessoas. */
@@ -668,7 +758,9 @@
         exportadoEm: agoraISO(),
         notas: estado.notas.filter((n) => n.tipo !== "pessoa"),
         projetos: estado.projetos,
-        memorias: estado.memorias.filter((m) => m.camada !== "pessoal")
+        memorias: estado.memorias.filter((m) => m.camada !== "pessoal"),
+        // O registro pode citar títulos pessoais: sem camada pessoal, ele não vai.
+        registro: []
       };
     },
 
@@ -676,6 +768,7 @@
     apagarTudo() {
       estado.notas = [];
       estado.memorias = [];
+      estado.registro = [];
       estado.projetos = projetosComPadroes([]);
       SB.store.gravarAgora();
       SB.store.setPrefs({ semente: true });

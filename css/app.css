@@ -730,7 +730,7 @@ details[open] > summary {
 
 .grade-projetos {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   list-style: none;
   padding: 0;
@@ -1225,7 +1225,7 @@ mark {
   }
 
   .grade-projetos {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .avisos {
@@ -1432,5 +1432,413 @@ mark {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Dashboard v3: agentes, LIVE FLOW, métricas, log ---------- */
+.dashboard {
+  margin: 8px 0 24px;
+  padding: 16px;
+  background: linear-gradient(180deg, #101722, var(--bg-1));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.dash-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.dash-titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+.dash-ponto,
+.agente-ponto {
+  grid-area: ponto;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+  flex: none;
+}
+
+.dash-sessao {
+  margin: 0;
+}
+
+.metricas-grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.metrica {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--raio-cartao);
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.metrica-valor {
+  display: block;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.metrica-rotulo {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.dash-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.dash-cartao {
+  background: rgba(11, 14, 19, 0.55);
+  border: 1px solid var(--line);
+  border-radius: var(--raio-cartao);
+  padding: 14px;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.dash-grade .dash-cartao {
+  margin-top: 0;
+}
+
+.agentes-grade {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.agente-cartao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "ponto nome status"
+    "ponto papel status";
+  align-items: center;
+  gap: 4px 10px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--raio-controle);
+  padding: 10px 12px;
+  transition: border-color 200ms var(--curva), background 200ms var(--curva);
+}
+
+.agente-cartao[data-status="trabalhando"] {
+  border-color: var(--accent);
+  background: #1d1a10;
+}
+
+.agente-cartao[data-status="trabalhando"] .agente-ponto {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  animation: agente-pulso 900ms ease-in-out infinite alternate;
+}
+
+@keyframes agente-pulso {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.45);
+  }
+}
+
+.agente-nome {
+  grid-area: nome;
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.agente-papel {
+  grid-area: papel;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.agente-status {
+  grid-area: status;
+  color: var(--ok);
+  font-size: 0.8125rem;
+}
+
+.agente-cartao[data-status="trabalhando"] .agente-status {
+  color: var(--accent);
+}
+
+.live-flow {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.live-etapa {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--raio-controle);
+  padding: 8px 6px;
+  text-align: center;
+  color: var(--text-3);
+  background: var(--bg-1);
+  min-width: 0;
+  transition: all 250ms var(--curva);
+}
+
+.live-etapa::after {
+  content: "›";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  z-index: 1;
+}
+
+.live-etapa:last-child::after {
+  content: "";
+}
+
+.live-etapa[data-status="rodando"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px rgba(232, 179, 75, 0.45);
+}
+
+.live-etapa[data-status="concluido"] {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+.live-etapa[data-status="erro"] {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.live-nome {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.live-detalhe {
+  display: block;
+  font-size: 0.6875rem;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.grafico-evolucao {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.grafico-area {
+  fill: rgba(232, 179, 75, 0.16);
+}
+
+.grafico-linha {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.cap-resultado:empty {
+  display: none;
+}
+
+.cap-classificacao {
+  border-left: 3px solid var(--ok);
+  padding-left: 10px;
+  color: var(--text-1);
+}
+
+.fontes-lista {
+  margin: 8px 0 0;
+  padding-left: 4px;
+  list-style: none;
+}
+
+.fonte-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.fonte-item a {
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.revisao-afirmacao {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.resumo-dia {
+  color: var(--text-2);
+}
+
+.log-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.log-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.log-hora {
+  color: var(--accent);
+  flex: none;
+  font-size: 0.8125rem;
+  padding-top: 2px;
+}
+
+.log-corpo {
+  min-width: 0;
+}
+
+.log-motivo {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.aviso-local {
+  margin: 12px 0 0;
+}
+
+@media (min-width: 720px) {
+  .metricas-grade {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .dash-grade {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .agentes-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .live-nome {
+    font-size: 0.8125rem;
+  }
+
+  .live-detalhe {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agente-cartao[data-status="trabalhando"] .agente-ponto {
+    animation: none;
+  }
+
+  .live-etapa,
+  .agente-cartao {
+    transition: none;
+  }
+}
+
+/* ---------- Vitrine conectada ---------- */
+.vitrine-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.vitrine-cartao {
+  display: block;
+  height: 100%;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--raio-cartao);
+  padding: 14px 16px;
+  color: var(--text-1);
+  text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vitrine-cartao:hover {
+  border-color: var(--accent);
+  background: var(--bg-2);
+}
+
+.vitrine-nome {
+  display: block;
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.vitrine-status {
+  display: inline-block;
+  margin: 6px 0;
+  color: var(--ok);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vitrine-ponte {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  color: var(--text-2);
+}
+
+@media (min-width: 720px) {
+  .vitrine-grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

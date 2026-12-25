@@ -15,6 +15,7 @@
   const CAMPOS_MEMORIA_MD = [
     "id", "tipo", "afirmacao", "projeto", "tags", "links", "confianca", "fonte", "camada", "status", "fixada",
     "substitui", "substituidaPor", "reforcos", "ultimoReforcoEm", "ultimaVezLembradaEm", "vezesLembrada",
+    "revisoes", "esquecimentos", "ultimaRevisaoEm", "proximaRevisaoEm", "ajusteForca",
     "criadaEm", "atualizadaEm", "exemplo"
   ];
   const MARCA_FIM = "<!-- fim-nota -->";
@@ -162,13 +163,13 @@
         }
         const v = SB.store.validar(obj);
         if (!v.ok) return { erro: v.erro };
-        return { tipo: "json", notas: v.notas, projetos: v.projetos, memorias: v.memorias, descartadas: v.descartadas };
+        return { tipo: "json", notas: v.notas, projetos: v.projetos, memorias: v.memorias, registro: v.registro || [], descartadas: v.descartadas };
       }
       if (nome.endsWith(".md")) {
         const r = parseMarkdown(texto);
         const v = SB.store.validar({ schema: SB.store.schema, notas: r.notas, memorias: r.memorias });
         if (!v.ok) return { erro: v.erro };
-        return { tipo: "md", notas: v.notas, projetos: [], memorias: v.memorias, descartadas: r.descartadas + v.descartadas };
+        return { tipo: "md", notas: v.notas, projetos: [], memorias: v.memorias, registro: [], descartadas: r.descartadas + v.descartadas };
       }
       return { erro: "Use um arquivo .json (backup) ou .md exportado pelo painel." };
     }

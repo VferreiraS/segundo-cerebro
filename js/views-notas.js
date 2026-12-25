@@ -784,10 +784,10 @@
       if (modoSubstituir.checked) {
         if (!window.confirm("Substituir tudo deste aparelho pelo arquivo? Um backup do estado atual será baixado antes.")) return;
         SB.io.exportarJSON();
-        SB.store.substituirTudo(pendente.notas, pendente.projetos, pendente.memorias);
+        SB.store.substituirTudo(pendente.notas, pendente.projetos, pendente.memorias, pendente.registro || []);
         SB.app.aviso("Substituído. Backup anterior baixado.");
       } else {
-        const r = SB.store.mesclar(pendente.notas, pendente.projetos, pendente.memorias);
+        const r = SB.store.mesclar(pendente.notas, pendente.projetos, pendente.memorias, pendente.registro || []);
         SB.app.aviso(`Mesclado: ${r.novas} nota(s) nova(s), ${r.atualizadas} atualizada(s); ${r.memorias.novas} memória(s) nova(s).`);
       }
       pendente = null;

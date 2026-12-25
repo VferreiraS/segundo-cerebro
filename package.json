@@ -1,8 +1,8 @@
 {
   "name": "segundo-cerebro",
   "private": true,
-  "version": "2.0.0",
-  "description": "Segundo Cérebro visual (v2, com memória de IA). Dev only: o kit de qualidade não entra no painel publicado.",
+  "version": "3.0.0",
+  "description": "Segundo Cérebro visual (v3, com 6 agentes locais). Dev only: o kit de qualidade não entra no painel publicado.",
   "scripts": {
     "quality": "npm run lint && npm run css && npm run html",
     "quality:fix": "biome check --write --formatter-enabled=false . ; eslint --fix . ; stylelint --fix \"**/*.css\" ; npm run quality",

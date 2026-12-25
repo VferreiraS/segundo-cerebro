@@ -4,26 +4,28 @@
  * v3 = ícone em SVG (sem PNG na casca: o cache.addAll é tudo-ou-nada).
  * v4 = shell público sem nome pessoal (projeto de exemplo neutro).
  * v5 = SEO/OG/404 e nota de privacidade (hospedeiro) em Configurações.
+ * v6 = v3 inteligente: 6 agentes locais, LIVE FLOW, registro com motivo, revisão espaçada.
  */
-const CACHE = "sb-v5";
+const CACHE = "sb-v6";
 const CASCA = [
   "./",
   "index.html",
-  "css/app.css?v=5",
-  "js/seed.js?v=5",
-  "js/util.js?v=5",
-  "js/store.js?v=5",
-  "js/markdown.js?v=5",
-  "js/busca.js?v=5",
-  "js/memoria.js?v=5",
-  "js/captura.js?v=5",
-  "js/io.js?v=5",
-  "js/ui.js?v=5",
-  "js/views-inicio.js?v=5",
-  "js/views-notas.js?v=5",
-  "js/views-memoria.js?v=5",
-  "js/grafo.js?v=5",
-  "js/app.js?v=5",
+  "css/app.css?v=6",
+  "js/seed.js?v=6",
+  "js/util.js?v=6",
+  "js/store.js?v=6",
+  "js/markdown.js?v=6",
+  "js/busca.js?v=6",
+  "js/memoria.js?v=6",
+  "js/captura.js?v=6",
+  "js/agentes.js?v=6",
+  "js/io.js?v=6",
+  "js/ui.js?v=6",
+  "js/views-inicio.js?v=6",
+  "js/views-notas.js?v=6",
+  "js/views-memoria.js?v=6",
+  "js/grafo.js?v=6",
+  "js/app.js?v=6",
   "manifest.webmanifest",
   "icons/icon.svg"
 ];

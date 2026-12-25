@@ -21,7 +21,13 @@
     ["lembrar", "recordar"],
     ["rotina", "habito"],
     ["preferencia", "gosto"],
-    ["decisao", "decidi"]
+    ["decisao", "decidi"],
+    ["trabalho", "emprego", "servico"],
+    ["dinheiro", "grana", "pagamento"],
+    ["casa", "lar", "moradia"],
+    ["comprar", "adquirir"],
+    ["lembrete", "pendencia", "tarefa"],
+    ["projeto", "app", "site", "sistema"]
   ];
 
   const PESO = { titulo: 5, tags: 4, porque: 3, projeto: 3, corpo: 2 };
@@ -253,7 +259,7 @@
   function forca(m, agora = Date.now()) {
     if (m.fixada) return { nivel: 5, rotulo: "Fixada", fixada: true, enfraquecendo: false };
     const dias = diasDesde(m.ultimoReforcoEm || m.atualizadaEm, agora);
-    let base = Math.min(1, 0.4 + 0.1 * m.reforcos) * Math.pow(0.5, dias / 180);
+    let base = Math.min(1, Math.max(0, 0.4 + 0.1 * m.reforcos + (m.ajusteForca || 0))) * Math.pow(0.5, dias / 180);
     if (m.tipo === "decisao") base = Math.max(base, 0.2);
     const nivel = Math.max(1, Math.min(5, Math.ceil(base * 5)));
     const rotulo = nivel <= 2 ? "Fraca" : nivel === 3 ? "Boa" : "Forte";
