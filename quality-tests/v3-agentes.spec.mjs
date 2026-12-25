@@ -106,7 +106,7 @@ test("export JSON leva registro e import restaura", async ({ page }) => {
 
 test("vitrine mostra projetos reais e ponte para o espaço do app, sem memória privada", async ({ page }) => {
   await expect(page.locator('[data-testid="vitrine"]')).toBeVisible();
-  await expect(page.locator('[data-testid="vitrine-projeto"]')).toHaveCount(7);
+  await expect(page.locator('[data-testid="vitrine-projeto"]')).toHaveCount(6);
   await expect(page.locator('[data-testid="vitrine"]')).toContainText("Segundo Cérebro — Vitrine");
   await expect(page.locator('[data-testid="vitrine"]')).toContainText("equipe de montagem");
   await expect(page.locator('[data-testid="vitrine"]')).toContainText("Aqui não entra memória privada");

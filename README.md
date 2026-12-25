@@ -10,7 +10,7 @@ Publicado em: https://vferreiras.github.io/segundo-cerebro/
 
 ## Vitrine conectada (arquitetura)
 
-O site público é **vitrine + painel local**: mostra os projetos (StoK, KasKo, Galeria Lenara, Aurora Player, Fato Gerado, New Life em demonstração e Orvalho) com status e links, apresenta o JÚNIOR e a equipe de montagem, e **não contém memória privada** — os dados do painel ficam só no aparelho de quem abre.
+O site público é **vitrine + painel local**: mostra os projetos (StoK, KasKo, Galeria Lenara, Aurora Player, Fato Gerado, New Life em demonstração) com status e links, apresenta o JÚNIOR e a equipe de montagem, e **não contém memória privada** — os dados do painel ficam só no aparelho de quem abre.
 
 A **conexão de verdade** com o JÚNIOR e a equipe de montagem mora no espaço **“Segundo Cérebro — Vitrine”**, dentro do app Muse: lá a demanda é enviada, executada pela equipe e respondida no próprio espaço, pelas ações do espaço. Site público não recebe demanda nem expõe dado pessoal; demanda e resposta ficam no app.
 
