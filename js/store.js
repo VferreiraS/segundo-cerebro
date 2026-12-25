@@ -772,6 +772,14 @@
       estado.projetos = projetosComPadroes([]);
       SB.store.gravarAgora();
       SB.store.setPrefs({ semente: true });
+      // Apagar tudo é tudo: cópia pré-migração e cópias de dados corrompidos também saem.
+      try {
+        for (const chave of Object.keys(localStorage)) {
+          if (chave.startsWith("sb:dados-corrompidos:") || chave === CHAVE_PRE_MEMORIA) localStorage.removeItem(chave);
+        }
+      } catch {
+        // sem acesso ao armazenamento: o restante já foi apagado
+      }
     }
   };
 
