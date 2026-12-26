@@ -5,27 +5,29 @@
  * v4 = shell público sem nome pessoal (projeto de exemplo neutro).
  * v5 = SEO/OG/404 e nota de privacidade (hospedeiro) em Configurações.
  * v6 = v3 inteligente: 6 agentes locais, LIVE FLOW, registro com motivo, revisão espaçada.
+ * v7 = v4 atividades ao vivo: feed sanitizado atividades.json com polling, fora do cache.
  */
-const CACHE = "sb-v6";
+const CACHE = "sb-v7";
 const CASCA = [
   "./",
   "index.html",
-  "css/app.css?v=6",
-  "js/seed.js?v=6",
-  "js/util.js?v=6",
-  "js/store.js?v=6",
-  "js/markdown.js?v=6",
-  "js/busca.js?v=6",
-  "js/memoria.js?v=6",
-  "js/captura.js?v=6",
-  "js/agentes.js?v=6",
-  "js/io.js?v=6",
-  "js/ui.js?v=6",
-  "js/views-inicio.js?v=6",
-  "js/views-notas.js?v=6",
-  "js/views-memoria.js?v=6",
-  "js/grafo.js?v=6",
-  "js/app.js?v=6",
+  "css/app.css?v=7",
+  "js/seed.js?v=7",
+  "js/util.js?v=7",
+  "js/store.js?v=7",
+  "js/markdown.js?v=7",
+  "js/busca.js?v=7",
+  "js/memoria.js?v=7",
+  "js/captura.js?v=7",
+  "js/agentes.js?v=7",
+  "js/io.js?v=7",
+  "js/ui.js?v=7",
+  "js/views-inicio.js?v=7",
+  "js/views-notas.js?v=7",
+  "js/views-memoria.js?v=7",
+  "js/grafo.js?v=7",
+  "js/atividades.js?v=7",
+  "js/app.js?v=7",
   "manifest.webmanifest",
   "icons/icon.svg"
 ];
@@ -53,6 +55,12 @@ self.addEventListener("fetch", (evento) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Feed ao vivo: sempre rede, nunca cache (senão congela na 1ª leitura).
+  if (url.pathname.endsWith("/atividades.json")) {
+    evento.respondWith(fetch(req));
+    return;
+  }
 
   if (req.mode === "navigate") {
     evento.respondWith(

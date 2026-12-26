@@ -255,6 +255,7 @@
 
     // ---------- Dashboard v3 estilo Astra: agentes, LIVE FLOW, métricas, log ----------
     const metricasEl = SB.el("div", { class: "metricas-grade", id: "metricas" });
+    const atividadesEl = SB.el("div", { id: "atividades-ao-vivo" });
     const agentesEl = SB.el("ul", { class: "agentes-grade", "aria-label": "Equipe de agentes" }, SB.agentes.AGENTES.map(cartaoAgente));
     const fluxoEl = SB.el(
       "ol",
@@ -408,6 +409,7 @@
         SB.el("p", { class: "meta dash-sessao" }, "Sessão ", relogioEl, " · inteligência local, sem nuvem")
       ),
       metricasEl,
+      atividadesEl,
       SB.el(
         "div",
         { class: "dash-grade" },
@@ -448,7 +450,7 @@
     const projetosVitrine = [
       ["StoK", "v200 · checkout em breve", "Estoque para lojas, com inventário e conferência.", "https://vferreiras.github.io/ESTOQUE-G/"],
       ["KasKo", "piloto por convite", "Retornáveis e comodatos para distribuidoras.", "https://vferreiras.github.io/Kasko/landing/"],
-      ["Galeria Lenara", "v89 · privado do casal", "Álbum privado com poesias, Natal, AMOLED e buquê de pontinhos.", "https://galeria-lenara.vercel.app/app/"],
+      ["Galeria do casal", "privado do casal", "Álbum privado do casal, com poesias e temas animados.", "https://galeria-lenara.vercel.app/app/"],
       ["Aurora Player", "v3.1.1 · offline", "Player com biblioteca no aparelho e músicas licenciadas.", "https://vferreiras.github.io/player-musica/"],
       ["Fato Gerado", "vídeos de curiosidades", "Canal de vídeos curtos feitos com IA, com direitos conferidos.", "https://www.youtube.com/@fatogerado"],
       ["New Life Filinto", "demonstração não oficial", "Landing de demonstração para academia de bairro, sem vínculo oficial.", "https://vferreiras.github.io/newlife-academia/"],
@@ -485,7 +487,7 @@
       ),
       SB.el("p", {
         class: "meta",
-        text: "Entregas recentes públicas: Galeria v89, Aurora v3.1.1 e New Life em demonstração. Demandas e respostas ficam no espaço do app, sem expor dado privado aqui."
+        text: "As atividades da equipe aparecem ao vivo no painel acima, atualizando sozinhas. Demandas e respostas ficam no espaço do app, sem expor dado privado aqui."
       })
     );
 
@@ -570,6 +572,7 @@
       )
     );
     atualizarPainel();
+    if (window.AtividadesAoVivo) window.AtividadesAoVivo.montar(atividadesEl);
     if (timerRelogio) clearInterval(timerRelogio);
     const tick = () => {
       const elRelogio = document.getElementById("relogio-sessao");

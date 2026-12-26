@@ -1842,3 +1842,241 @@ mark {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ---------- Atividades ao vivo (v4) ---------- */
+.atividades {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--raio-cartao);
+  padding: 14px 16px;
+  margin: 0 0 12px;
+  min-width: 0;
+}
+
+.atividades-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.atividades-titulo {
+  margin: 0;
+}
+
+.atividades-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.atividades-selo-vivo {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+.atividades-selo-erro {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+
+.atividades-ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  flex: none;
+  animation: atividades-pulso 1.6s ease-in-out infinite;
+}
+
+@keyframes atividades-pulso {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgb(76 195 138 / 45%);
+  }
+
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 6px rgb(76 195 138 / 0%);
+  }
+}
+
+.atividades-aviso {
+  border-left: 3px solid var(--warn);
+  padding: 8px 0 8px 12px;
+  margin: 12px 0 0;
+  color: var(--text-2);
+}
+
+.atividades-aviso p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.atividades-lista,
+.atividades-historico {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.atividades-item {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--raio-controle);
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.atividades-item-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.atividades-projeto {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.atividades-status {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ok);
+}
+
+.atividades-status-parado {
+  color: var(--warn);
+}
+
+.atividades-etapa {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.atividades-progresso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.atividades-barra {
+  flex: 1;
+  height: 8px;
+  min-width: 0;
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.atividades-barra-preenchimento {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.6s var(--curva);
+}
+
+.atividades-barra-sem-numero {
+  background: repeating-linear-gradient(45deg, var(--bg-0) 0 6px, var(--bg-2) 6px 12px);
+}
+
+.atividades-pct {
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+  min-width: 3ch;
+  text-align: right;
+}
+
+.atividades-quando {
+  margin: 8px 0 0;
+}
+
+.atividades-subtitulo {
+  margin: 16px 0 0;
+  font-size: 0.9375rem;
+  color: var(--text-2);
+}
+
+.atividades-historico {
+  gap: 0;
+}
+
+.atividades-historico-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.atividades-historico-item:last-child {
+  border-bottom: 0;
+}
+
+.atividades-check {
+  color: var(--ok);
+  flex: none;
+}
+
+.atividades-historico-corpo {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.atividades-historico-projeto {
+  font-weight: 600;
+}
+
+.atividades-historico-etapa {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.atividades-historico-item .atividades-quando {
+  margin: 0;
+  flex: none;
+}
+
+.atividades-rodape {
+  margin: 12px 0 0;
+}
+
+@media (min-width: 720px) {
+  .atividades-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atividades-ponto {
+    animation: none;
+  }
+
+  .atividades-barra-preenchimento {
+    transition: none;
+  }
+}

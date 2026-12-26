@@ -1,0 +1,115 @@
+{
+  "geradoEm": "2026-12-26T22:11:24.006Z",
+  "atividades": [
+    {
+      "projeto": "Segundo Cérebro",
+      "etapa": "publicação",
+      "percentual": 75,
+      "status": "andando",
+      "atualizadoEm": "2026-12-26T22:11:14.198Z",
+      "etapasFeitas": 6,
+      "etapasTotal": 8
+    },
+    {
+      "projeto": "Galeria do casal",
+      "etapa": "integração das frentes",
+      "percentual": 57,
+      "status": "andando",
+      "atualizadoEm": "2026-12-26T21:44:50.309Z",
+      "etapasFeitas": 8,
+      "etapasTotal": 14
+    },
+    {
+      "projeto": "Galeria do casal — tema de Ano Novo",
+      "etapa": "teste nos aparelhos",
+      "percentual": 97,
+      "status": "andando",
+      "atualizadoEm": "2026-12-26T20:52:57.616Z",
+      "etapasFeitas": 32,
+      "etapasTotal": 33
+    },
+    {
+      "projeto": "Player de música",
+      "etapa": "legendas sincronizadas",
+      "percentual": 100,
+      "status": "concluído",
+      "atualizadoEm": "2026-12-25T05:26:44.011Z",
+      "etapasFeitas": null,
+      "etapasTotal": null
+    }
+  ],
+  "historico": [
+    {
+      "projeto": "Segundo Cérebro",
+      "etapa": "testes de qualidade",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T22:11:14.198Z"
+    },
+    {
+      "projeto": "Segundo Cérebro",
+      "etapa": "segurança e privacidade",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T22:11:14.198Z"
+    },
+    {
+      "projeto": "Segundo Cérebro",
+      "etapa": "atualização automática do feed",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T22:11:14.198Z"
+    },
+    {
+      "projeto": "Segundo Cérebro",
+      "etapa": "tela de atividades ao vivo",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T22:11:14.198Z"
+    },
+    {
+      "projeto": "Segundo Cérebro",
+      "etapa": "gerador de atividades",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T22:11:14.198Z"
+    },
+    {
+      "projeto": "Segundo Cérebro",
+      "etapa": "diagnóstico do problema",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T22:11:14.198Z"
+    },
+    {
+      "projeto": "Galeria do casal",
+      "etapa": "assistente inteligente",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T21:44:50.309Z"
+    },
+    {
+      "projeto": "Galeria do casal",
+      "etapa": "chamada de voz",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T21:44:50.309Z"
+    },
+    {
+      "projeto": "Galeria do casal",
+      "etapa": "poesia em voz alta",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T21:44:50.309Z"
+    },
+    {
+      "projeto": "Galeria do casal",
+      "etapa": "GIFs e figurinhas no chat",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T21:44:50.309Z"
+    },
+    {
+      "projeto": "Galeria do casal",
+      "etapa": "datas e feriados",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T21:44:50.309Z"
+    },
+    {
+      "projeto": "Galeria do casal",
+      "etapa": "céu e lua em tempo real",
+      "status": "concluído",
+      "atualizadoEm": "2026-12-26T21:44:50.309Z"
+    }
+  ]
+}

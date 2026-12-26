@@ -19,9 +19,10 @@ segundo-cerebro-*.md
 *-memorias-reais*.json
 
 # Planejamento interno e missões (podem conter dados reais)
-frentes/
-frentes-memoria/
-frentes-real/
+frentes*/
+tools/
+PAINEL.md
+*.tmp
 PROMPT-*.md
 
 # Segredos
