@@ -121,7 +121,7 @@
       canvas.width = Math.round(largura * dpr);
       canvas.height = Math.round(altura * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const quantos = Math.max(18, Math.min(46, Math.round((largura * altura) / 26000)));
+      const quantos = Math.max(18, Math.min(58, Math.round((largura * altura) / 17000)));
       pontos = Array.from({ length: quantos }, (_, i) => ({
         x: ((i * 137.5) % 100) / 100,
         y: ((i * 89.3) % 100) / 100,
@@ -149,7 +149,7 @@
           const dy = (pontos[i].y - pontos[j].y) * altura;
           const dist = Math.hypot(dx, dy);
           if (dist > 150) continue;
-          ctx.strokeStyle = `rgba(127, 180, 232, ${0.22 * (1 - dist / 150)})`;
+          ctx.strokeStyle = `rgba(127, 180, 232, ${0.32 * (1 - dist / 150)})`;
           ctx.beginPath();
           ctx.moveTo(pontos[i].x * largura, pontos[i].y * altura);
           ctx.lineTo(pontos[j].x * largura, pontos[j].y * altura);
@@ -222,7 +222,7 @@
         { class: "abertura-conteudo" },
         el("p", { class: "abertura-marca", text: "Segundo Cérebro" }),
         el("h1", { id: "abertura-titulo", class: "abertura-titulo", text: saudacao }),
-        el("p", { class: "abertura-sub", text: `${dataLonga} · ${contexto}` }),
+        el("p", { class: "abertura-sub", text: `${dataLonga.charAt(0).toUpperCase()}${dataLonga.slice(1)} · ${contexto}` }),
         el(
           "div",
           { class: "abertura-acoes" },
@@ -237,7 +237,7 @@
         el(
           "footer",
           { class: "abertura-rodape" },
-          el("span", { text: "Sem conta. Tudo neste aparelho." }),
+          el("span", { text: "Sem conta · neste aparelho" }),
           el("button", { type: "button", class: "abertura-link", text: "Privacidade", onclick: () => abrirLegal("privacidade") }),
           el("span", { "aria-hidden": "true", text: "·" }),
           el("button", { type: "button", class: "abertura-link", text: "Termos", onclick: () => abrirLegal("termos") })

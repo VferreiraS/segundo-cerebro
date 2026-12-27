@@ -2139,7 +2139,6 @@ mark {
 .abertura-sub {
   margin: 0 0 18px;
   color: var(--text-2);
-  text-transform: capitalize;
 }
 
 .abertura-acoes {
