@@ -15,3 +15,8 @@ Claude Code estava com o plano encerrado; a v3 foi feita na hora pelos 20 agente
 
 ## Limite honesto
 Inteligência 100% local e determinística (regras pt-BR + similaridade), sem nuvem, sem API paga e sem sincronização entre aparelhos. Voz usa o reconhecimento do navegador, que pode processar áudio fora do aparelho — por isso pede confirmação antes.
+
+
+## v4.1 (27/12/2026) — abertura no padrão do vídeo @buzzep.ia
+
+Feito pela equipe na hora (Claude Code com plano encerrado), registrado para revisão. Novo `js/abertura.js`: hero full-bleed animado no Início, entrada única, etiqueta "Último uso" local (`sb:ultimo-uso:v1`, última seção), rodapé Privacidade/Termos em diálogo. Feed de atividades e privacidade do site público intactos. Cache `sb-v8`, assets `?v=8`, teste novo `quality-tests/abertura.spec.mjs`.

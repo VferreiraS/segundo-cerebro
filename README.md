@@ -4,9 +4,11 @@ Um painel pessoal, visual e offline para guardar o que eu penso, faço e decido,
 
 Eu fiz isso para ter um lugar só onde ficam as ideias que ainda não viraram nada, o que está em aberto, as decisões que tomei, o que aconteceu no dia e o que eu quero que a IA lembre de mim. Tudo fica no meu aparelho.
 
-Esta é a **versão 4, com atividades ao vivo**: o dashboard mostra os trabalhos da equipe andando de verdade (projeto, etapa, progresso e última atualização), lendo um feed público sanitizado (`atividades.json`) que se atualiza sozinho a cada 30 segundos, sem recarregar a página. O feed só traz nome genérico do projeto, etapa resumida, percentual e horário — nada privado. A v3 trouxe: além da memória de IA, o painel ganhou uma equipe de **6 agentes locais** (Capturador, Classificador, Conector, Revisor, Registrador e Resumidor), fluxo ao vivo **CAPTURAR → CLASSIFICAR → CONECTAR → REVISAR → REGISTRAR**, métricas, gráfico de evolução, registro de cada ação com o motivo, revisão espaçada e a **vitrine dos meus projetos**. Quem já usava a v2 não perde nada: o schema continua 2 e os campos novos são opcionais. Cache do app: `sb-v7`.
+Esta é a **versão 4.1, com abertura full-bleed e atividades ao vivo**: o dashboard mostra os trabalhos da equipe andando de verdade (projeto, etapa, progresso e última atualização), lendo um feed público sanitizado (`atividades.json`) que se atualiza sozinho a cada 30 segundos, sem recarregar a página. O feed só traz nome genérico do projeto, etapa resumida, percentual e horário — nada privado. A v3 trouxe: além da memória de IA, o painel ganhou uma equipe de **6 agentes locais** (Capturador, Classificador, Conector, Revisor, Registrador e Resumidor), fluxo ao vivo **CAPTURAR → CLASSIFICAR → CONECTAR → REVISAR → REGISTRAR**, métricas, gráfico de evolução, registro de cada ação com o motivo, revisão espaçada e a **vitrine dos meus projetos**. Quem já usava a v2 não perde nada: o schema continua 2 e os campos novos são opcionais. Cache do app: `sb-v8`.
 
 Publicado em: https://vferreiras.github.io/segundo-cerebro/
+
+**Abertura v4.1** (padrão do vídeo @buzzep.ia, sem login inventado — não há conta): entrada única com arte full-bleed animada (rede de pontos), menos texto e sem caixa branca; botão principal primeiro (“Entrar no painel” ou “Continuar em …” com a etiqueta **“Último uso”** guardada só neste aparelho), “Capturar uma ideia” embaixo e rodapé com Privacidade/Termos. Feito pela equipe na hora (Claude Code com plano encerrado), registrado para revisão do Claude quando voltar.
 
 ## Vitrine conectada (arquitetura)
 
@@ -31,7 +33,7 @@ Há duas formas:
 1. **Direto no navegador:** abra o arquivo `index.html` (duplo clique). Funciona por `file://`, sem servidor.
 2. **Com servidor local** (recomendado para instalar como app): na pasta do projeto, rode `python3 -m http.server 8080` e abra `http://localhost:8080`.
 
-Depois da primeira abertura, o painel funciona sem internet (o service worker guarda os arquivos). Para instalar no celular ou no computador, use a opção "Instalar como app" em Configurações, ou o menu do navegador. Ao trocar de versão, o cache muda de nome (`sb-v7`). Quando a nova versão estiver pronta no aparelho, o painel avisa "Nova versão do painel disponível": é só tocar em "Atualizar" (ele nunca recarrega sozinho no meio de uma edição).
+Depois da primeira abertura, o painel funciona sem internet (o service worker guarda os arquivos). Para instalar no celular ou no computador, use a opção "Instalar como app" em Configurações, ou o menu do navegador. Ao trocar de versão, o cache muda de nome (`sb-v8`). Quando a nova versão estiver pronta no aparelho, o painel avisa "Nova versão do painel disponível": é só tocar em "Atualizar" (ele nunca recarrega sozinho no meio de uma edição).
 
 ## O que tem
 

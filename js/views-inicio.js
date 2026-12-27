@@ -401,7 +401,7 @@
 
     const dashboard = SB.el(
       "section",
-      { class: "dashboard", "aria-labelledby": "dash-titulo" },
+      { class: "dashboard", id: "painel", "aria-labelledby": "dash-titulo" },
       SB.el(
         "div",
         { class: "dash-topo" },
@@ -495,13 +495,13 @@
 
     SB.ui.montar(
       main,
-      SB.el(
-        "header",
-        { class: "cabeca-tela" },
-        SB.el("h1", { text: saudacao() }),
-        SB.el("p", { class: "meta", text: SB.fmtDiaLongo(agora) }),
-        SB.el("p", { class: "contexto", text: contexto })
-      ),
+      SB.abertura.montarAbertura({
+        saudacao: saudacao(),
+        dataLonga: SB.fmtDiaLongo(agora),
+        contexto,
+        aoEntrar: () => dashboard.scrollIntoView({ behavior: "smooth", block: "start" }),
+        aoCapturar: () => SB.captura.abrir({})
+      }),
       dashboard,
       SB.el(
         "section",

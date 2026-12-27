@@ -117,6 +117,9 @@
         );
       }
       document.title = `${ROTULOS[r.nome] || "Segundo Cérebro"} · Segundo Cérebro`;
+      // Etiqueta "Último uso" da abertura: só neste aparelho, depois de desenhar
+      // (assim a abertura mostra o uso anterior, não o de agora).
+      SB.abertura?.registrarUso(r.nome);
 
       const alvo = idFoco ? document.getElementById(idFoco) : null;
       if (alvo && main.contains(alvo)) alvo.focus({ preventScroll: true });

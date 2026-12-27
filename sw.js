@@ -6,28 +6,30 @@
  * v5 = SEO/OG/404 e nota de privacidade (hospedeiro) em Configurações.
  * v6 = v3 inteligente: 6 agentes locais, LIVE FLOW, registro com motivo, revisão espaçada.
  * v7 = v4 atividades ao vivo: feed sanitizado atividades.json com polling, fora do cache.
+ * v8 = v4.1 abertura: entrada única full-bleed, último uso local, privacidade/termos.
  */
-const CACHE = "sb-v7";
+const CACHE = "sb-v8";
 const CASCA = [
   "./",
   "index.html",
-  "css/app.css?v=7",
-  "js/seed.js?v=7",
-  "js/util.js?v=7",
-  "js/store.js?v=7",
-  "js/markdown.js?v=7",
-  "js/busca.js?v=7",
-  "js/memoria.js?v=7",
-  "js/captura.js?v=7",
-  "js/agentes.js?v=7",
-  "js/io.js?v=7",
-  "js/ui.js?v=7",
-  "js/views-inicio.js?v=7",
-  "js/views-notas.js?v=7",
-  "js/views-memoria.js?v=7",
-  "js/grafo.js?v=7",
-  "js/atividades.js?v=7",
-  "js/app.js?v=7",
+  "css/app.css?v=8",
+  "js/seed.js?v=8",
+  "js/util.js?v=8",
+  "js/store.js?v=8",
+  "js/markdown.js?v=8",
+  "js/busca.js?v=8",
+  "js/memoria.js?v=8",
+  "js/captura.js?v=8",
+  "js/agentes.js?v=8",
+  "js/io.js?v=8",
+  "js/ui.js?v=8",
+  "js/abertura.js?v=8",
+  "js/views-inicio.js?v=8",
+  "js/views-notas.js?v=8",
+  "js/views-memoria.js?v=8",
+  "js/grafo.js?v=8",
+  "js/atividades.js?v=8",
+  "js/app.js?v=8",
   "manifest.webmanifest",
   "icons/icon.svg"
 ];
