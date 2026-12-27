@@ -1,12 +1,12 @@
 {
-  "geradoEm": "2026-12-26T22:33:46.130Z",
+  "geradoEm": "2026-12-27T04:19:51.036Z",
   "atividades": [
     {
       "projeto": "Galeria do casal",
       "etapa": "teste nos aparelhos",
       "percentual": 93,
       "status": "andando",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z",
+      "atualizadoEm": "2026-12-26T22:34:26.540Z",
       "etapasFeitas": 13,
       "etapasTotal": 14
     },
@@ -43,73 +43,73 @@
       "projeto": "Galeria do casal",
       "etapa": "documentação",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "verificação ao vivo",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "publicação",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "testes de qualidade",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "integração das frentes",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "assistente inteligente",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "chamada de voz",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "poesia em voz alta",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "GIFs e figurinhas no chat",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "datas e feriados",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "céu e lua em tempo real",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     },
     {
       "projeto": "Galeria do casal",
       "etapa": "integrações externas",
       "status": "concluído",
-      "atualizadoEm": "2026-12-26T22:31:40.760Z"
+      "atualizadoEm": "2026-12-26T22:34:26.540Z"
     }
   ]
 }
